@@ -433,8 +433,13 @@
                rel="noopener noreferrer">
               LinkedIn ↗
             </a>
+        <button class="btn btn-primary"
+        type="button"
+        onclick="openIntroVideo()">
+  ▶ Watch My Introduction
+</button>
+  </div>
           </div>
-        </div>
 
         <aside class="profile-card">
           <div class="initials" aria-hidden="true">MS</div>
@@ -1096,6 +1101,36 @@
         </div>
       </div>
     </section>
+
+<!-- INTRODUCTION VIDEO POPUP -->
+<dialog id="introVideoDialog"
+        style="width:90%; max-width:850px; border:0;
+        border-radius:15px; padding:20px;
+        background:#101c35; color:white;">
+
+  <div style="display:flex; justify-content:space-between;
+              align-items:center;">
+    <h2>My Professional Introduction</h2>
+
+    <button onclick="closeIntroVideo()"
+            style="padding:10px; cursor:pointer;">
+      ✕ Close
+    </button>
+  </div>
+
+  <video id="introVideo"
+         controls
+         playsinline
+         preload="metadata"
+         style="width:100%; margin-top:15px;">
+
+    <source src="./Mohit_Sharma_Professional_Introduction.mp4"
+            type="video/mp4">
+
+    Your browser does not support video.
+  </video>
+
+</dialog>
   </main>
 
   <footer>
@@ -1106,6 +1141,27 @@
   </footer>
 
   <script>
+    function openIntroVideo() {
+  const dialog = document.getElementById("introVideoDialog");
+  const video = document.getElementById("introVideo");
+
+  dialog.showModal();
+  video.currentTime = 0;
+
+  video.play().catch(() => {
+    console.log("Press play to start the video.");
+  });
+}
+
+function closeIntroVideo() {
+  const dialog = document.getElementById("introVideoDialog");
+  const video = document.getElementById("introVideo");
+
+  video.pause();
+  video.currentTime = 0;
+  dialog.close();
+}
+
     document.getElementById("year").textContent =
       new Date().getFullYear();
   </script>
